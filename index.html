@@ -16,14 +16,15 @@
     </div>
     <section id = "project" class = "content-section active">
       <h3>About Our Project</h3>
-      <p>The goal of this project is to design and build a smart load shedding power system for microgrids. A microgrid is a small power system that supplies electricity to a local area. Under certain conditions, the amount of power being used can exceed the amount of power available. When this happens, the system may become unstable or lose power entirely.</p>
-      <p>Our system aims to prevent this by automatically turning off lower priority devices when there is not enough power available. Higher priority devices will remain powered as long as possible. Once sufficient power becomes available again, the system will reconnect the lower priority devices, restoring their power.</p>
-      <p>The system will also include a Maximum Power Point Tracking (MPPT) controller, which helps maximize the amount of usable power collected from a solar panel. This allows the system to make better use of available solar energy.</p>
-      <p>The prototype will monitor the available power and the amount of electricity used by each connected device. Users will be able to assign priorities to individual devices based on their needs. A simple user interface will allow users to view the status of the system and see which devices are currently receiving power.</p>
-      <p>The primary goal of this project is to develop a fast, reliable, and cost-effective controller that improves power management in small microgrids.</p>
-      <h4>Block Diagram</h4>
-      <p>This is an example of how our power system will be structured.</p>
+      <p>Local microgrids and off-grid installations rely on limited energy generation and finite battery storage. When total demand exceeds available supple[DG1.1], standard distribution panels experience voltage collapse or complete shutdowns, cutting off electricity to critical equipment alongside nonessential devices. To prevent blackouts and maximize energy utilization, the engineering team is developing an automated, user-configured smart load shedding controller for direct current microgrids. Designed for residential off-grid users and microgrids, the system dynamically prioritizes active circuits based on real-time power availability while also providing wireless control.</p>
+      <p>The system operates on a 12V direct current bus powered either by a solar panel charging a sealed lead acid battery through a commercial charge controller, or by an adjustable benchtop power supply to simulate rapid power drops. A Raspberry Pi Three Model B single board computer serves as the central control module, powered by a 5V step down converter. The controller monitors source voltage and current alongside branch currents across four loads representing ventilation, lighting, heating, water pumping, communications and refrigeration. Low side N channel Metal oxide semiconductor transistors with a 1.8V gate threshold switch each circuit directly from the 3V logic pins on the Raspberry Pi, paired with flyback diodes across the inductive loads to prevent currents pushing back and frying the controller. Using hysteresis and time delays, the algorithm sheds lower-priority loads during power deficits without rapid oscillation and restores them as capacity recovers. The Raspberry Pi also hosts a Python-based web application over a local wireless network, allowing customers to view battery state of charge, monitor estimated time until load drop, customize priority levels, and manually toggle circuits. </p>
+      <p>Guided by circuit simulations, decision matrices, and consultations, the team transitioned from an initial microcontroller concept to the Raspberry Pi architecture to prioritize integrated wireless networking and browser accessibility. The team is finalizing comparisons between a four-channel current-sensing board and six individual sensor modules, alongside evaluating isolated controller power options. The design incorporates standards for wireless networking, electrical schematics, and interface design while addressing economic, sustainability, manufacturability, and safety constraints through dual analog and digital kill switches. Executed across a two-semester work breakdown structure within the capstone budget, the project will deliver a functional hardware prototype, browser-accessible control software, and complete engineering documentation. </p>
+      <!-- <p>The prototype will monitor the available power and the amount of electricity used by each connected device. Users will be able to assign priorities to individual devices based on their needs. A simple user interface will allow users to view the status of the system and see which devices are currently receiving power.</p>
+      <p>The primary goal of this project is to develop a fast, reliable, and cost-effective controller that improves power management in small microgrids.</p> -->
+      <h4>Diagrams</h4>
+      <p>These are examples of how our power system will be structured. The first shows the outside of our system, the second shows the block diagram inside the system, and the third gives a visual representation of how our system works.</p>
       <div class="image-row">
+        <img src="images/Capstone Design 2.0 (1).png" alt = "Outside View" style="width:410px;height:399px;">
         <img src="images/Capstone_Block_Diagram.png" alt = "Microgrid Block Diagram" style="width:421px;height:399px;">
         <img src="images/MicrogridExample3.png" alt = "Microgrid Example Image 3" style="width:556px;height:399px;">
       </div>
@@ -79,9 +80,11 @@
     <section id = "timeline" class = "content-section">
       <h3>Project Timeline</h3>
       <h4>Work Breakdown Structure and Gantt Chart</h4>
+      <img src="images/Capstone WBS (1).png" alt = "Work Breakdown Structure" style="width:720px;height:540px;">
       <div class="image-row">
-        <img src="images/Capstone WBS.png" alt = "Work Breakdown Structure" style="width:480px;height:360px;">
-        <img src="images/Capstone Gantt Chart.png" alt = "Gantt Chart" style="width:642px;height:206px;">
+        
+        <img src="images/Capstone Gantt Fall.png" alt = "Gantt Chart" style="width:669px;height:507px;">
+        <img src="images/Capstone Gantt Spring.png" alt = "Gantt Chart" style="width:669px;height:507px;">
       </div>
       <h4>September 1st, 2026</h4>
       <p>We made progress on writing our CDP for the load shedding device for local microgrids. The website was published along with our headshots and bios. Started to form a schedule around when everyone can meet . </p>
@@ -144,6 +147,65 @@
       <img src="images/Figure2_9-30-26.png" alt = "Figure 1" style="width:279px;height:255px;">
       <p>How will the Arduino detect that the source has reached its available power limit? Monitor source voltage and current, then when the CC region is met, the voltage collapses and the Arduino sheds a load.</p>
       <p>In order to prevent rapid load switching when near the threshold caused by small voltage fluctuations, the Arduino will use hysteresis and a time delay. A load will only be shed after the source voltage stays below a threshold for a specified time delay and it will not be restored until the voltage rises above a higher threshold. </p>
+      <h4>October 14th, 2026</h4>
+      <p>We decided to purchase a buck  converter. This one should do what we require with a small modification to the crew adjustable duty cycle: http://a.co/d/0d4tojVv</p>
+      <p>Potential Battery: https://www.harborfreight.com/12v-35-ah-sealed-lead-acid-battery-56770.html</p>
+      <p>We researched more information regarding using the MPPT controller with the acquired solar panel and how we plan to use a DC power supply for the actual demonstration.</p>
+      <p>Additional polish and information was added to our website in order to update and provide more information to potential customers or people interested in our project.</p>
+      <p>We are debating adding a battery to our design and Harbor freight provides one at a reasonable value.</p>
+      <p>After further discussion with our professor, we were advised to design and implement our own MPPT controller rather than rely on a prebuilt controller. This would involve using a buck converter with an adjustable duty cycle, controlled by the Arduino Mega 2560, to track the maximum available power from a solar panel.</p>
+      <p>We were also recommended to incorporate a battery into the system to store excess energy from the panel. The addition of a battery would require us to consider proper charging, overcharging protection, and how battery conditions affect the load shedding algorithm.</p>
+      <p>Over the new week, our team will investigate and research the feasibility of implementing a custom MPPT controller and battery system. This includes determining how the Arduino would control the buck converter, how the battery would be charged safely, and how the MPPT system would work with our existing load shedding design.</p>
+      <p>We were also given the option to explore using an alternative design that does not require MPPT. We will discuss whether the additional complexity of the MPPT system is worth considering for our project, or if another feature could better demonstrate our engineering knowledge while remaining within our time and budget constraints.</p>
+      <h4>October 20th, 2026</h4>
+      <p>Potential ideas for replacing the MPPT controller and battery systems: 1. Overcurrent Protection, 2. WiFi control, 3. User interface controls such as an LCD screen</p>
+      <p>4. We implement a battery backup mode if there is no input power from the solar panel. This mode sheds non critical loads immediately, then continues shedding based on remaining charge of the battery.</p>
+      <p>We implement a battery backup mode if there is no input power from the solar panel. This mode sheds non critical loads immediately, then continues shedding based on remaining charge of the battery. Battery with intelligent charge and discharge system to conserve life of battery and reduce charge cycles. </p>
+      <p>We need to determine if we add a battery backup system, do we need to design a charger for the battery, or if we can use a commercially available charger and just focus on how the system swaps to the battery backup. </p>
+      <p>We are considering implementing several smaller subsystems (battery backup, wifi control, user interface, etc) instead of one singluar subsystem. </p>
+      <p>The group created a shared excel sheet between the members so that we can document items, prices, and links to said items on reputable websites. </p>
+      <p>Upon speaking with Dr. Geiger, we have a better understand of how the system should operate. We will use a solar panel fed into a commercially available charge controller, which feeds into a SLA battery. We will also use a benchtop DC power supply in order to demonstrate load shedding by manually lowering the power (instead of waiting for the battery to discharge slowly). The bulk of our project will be in designing the smart load shedding and developing a web app so that the user can manually turn loads on and off, view system status and remaining charge estimates, and customize the automatic load shedding priority. </p>
+      <h4>October 27th, 2026</h4>
+      <p>What we want from our web app: </p>
+      <p>- Manually turn loads on and off (tell user if what they are doing is not possible)</p>
+      <p>- See state of charge of the battery</p>
+      <p>- Change priority levels</p>
+      <p>- Time estimate till load drop </p>
+      <p>Raspberry Pi 3b digikey listing: https://www.digikey.com/en/products/detail/raspberry-pi/SC0022/6152799?s=N4IgjCBcoLQCxVAYygMwIYBsDOBTANCAPZQDaIAHAJwAMA7HSALoC%2BLhATGSAE7rYAHAEa4ePAJ4ACAQEtmLIA</p>
+      <p>Run web app on Pi and remote terminal to Pi in order to control it (we plan on testing this functionality sometime this week) </p>
+      <p>We updated the block diagram to better represent our project.</p>
+      <img src="images/Capstone_Block_Diagram.png" alt = "Microgrid Block Diagram" style="width:421px;height:399px;">
+      <p>We ran into an issue deciding whether to use the power supply to power the Raspberry pi or to run it off of a separate battery bank. We need to consult the professor. </p>
+      <h4>November 3rd, 2026</h4>
+      <p>We spent most of today researching the Raspberry Pi that we will be using for this project</p>
+      <div class="image-row">
+        <img src="images/Raspberry Pi Pins.png" alt = "Figure 1" style="width:418px;height:365px;">
+        <img src="images/Raspberry Pi Pins 2.png" alt = "Figure 2" style="width:201px;height:365px;">
+        <img src="images/Raspberry Pi Data Sheet.png" alt = "Figure 3" style="width:272px;height:365px;">
+      </div>
+      <p>The datasheet for the IRLB8721 shows the VGS to be 1.8V, meaning the Raspberry Pi GPIO 3.3V logic will work.</p>
+      <p>We are contemplating changing to four loads instead of six, since four loads can still easily demonstrate the load shedding capabilities.</p>
+      <p>Pi hat current sensor: https://www.waveshare.com/current-power-monitor-hat.htm?srsltid=AYCX9vKtPRmV0jxhI9Z861xYYZufZUAr_mu4jhucpAohUS_fTIcES_QfFhA </p>
+      <p>Only 4 inputs -> drop the heater load as it is to many amps for this sensor anyway, group to loads together (buzzer, LED, cooler, pump-fan) </p>
+      <p>Individual sensors: https://xpart.org/product/ina226-bi-directional-current-power-monitoring-sensor-module/</p>
+      <h4>November 11th, 2026</h4>
+      <p>We started working on the IDR and researching Linux resources.</p>
+      <p>IDR Draft breakup</p>
+      <p>Executive Summary - Jake</p>
+      <p>Technical Approach - Cruz, Matthew, Carson</p>
+      <p>Various Elements - Kayne, Enrique</p>
+      <p>Linux Resources from SME (Evie Cooper):</p>
+      <p>- X-windows to interface to windows(and there to anything else) </p>
+      <p>- Software needed on Raspberry Pi (tigerVNC-standalone-server) in addition with noVNC (so the remote accessor doesn't need additional software besides a browser) </p>
+      <p>- TKinter is a library built in to python that could be used for a basic UI (documentation: https://docs.python.org/3/library/tkinter.html) </p>
+      <p>Research was done on how we want to handle the current sensing. We are still currently deciding whether we want to use a 4 channel all-in-one current sensor and dropping the loads to 4, or using 6 individual INA226 current sensors. We are weighing the benefits of both. </p>
+      <p>We still need to begin designing a rough layout of how the webapp will look so that we have a solid foundation to start with next semester. </p>
+      <p>We have discussed the possibility of ordering a second Raspberry Pi in case we accidentlly overload the one we have, removing the risk of having to wait potentially weeks to resume testing during capstone II. </p>
+      <p>We finished the outcome (4j) assignment during our weekly meeting and all members reviewed the writing before it was submitted.  </p>
+      <h4>November 18th, 2026</h4>
+      <p>We continued to work on the IDR throughout the week and finishing it on Friday, November 25th.</p>
+      <p>Cruz, Enrique, and Carson met to work on the IDR on Thursday the 24th. The technical approach is the biggest part of the assignment and needed the most attention.</p>
+      <p>Jake finished the Executive Summary, Kayne and Matthew worked together to complete the Gantt Chart and other smaller sections, Enrique finished the Budget, and Cruz and Carson worked together to finish the Technical Approach.</p>
     </section>
     <script src="script.js"></script>
   </body>
